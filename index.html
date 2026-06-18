@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Attendance</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2 id="title">Attendance</h2>
+
+<div class="tpoicbox">
+
+
+<input id="gameName" placeholder="Enter Game Name">
+
+<button class="add" onclick="setTitle()">
+Set Game
+</button>
+
+</div>
+
+<hr>
+
+<div class="namebox">
+
+
+<input id="name" placeholder="Enter Student Name">
+
+
+<button class="add" onclick="addStudent()">
+Add
+</button>
+</div>
+
+<br>
+
+
+<input id="search"
+placeholder="Search Name"
+onkeyup="display()">
+
+
+
+<h3 id="today"></h3>
+
+
+
+<button class="download" onclick="downloadPDF()">
+
+Download PDF
+
+</button>
+
+
+
+<div id="list"></div>
+
+
+
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
