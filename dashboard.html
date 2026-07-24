@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+<button onclick="toggleDarkMode()">
+
+🌙 Dark Mode
+
+</button>
+
+<div class="container">
+
+
+<h1 id="dashboardTitle">
+Attendance Dashboard
+</h1>
+
+
+
+<div class="dashboard">
+
+
+<div class="card dashboardCard">
+
+<h2>Total Players</h2>
+
+<h1 id="totalPlayers">
+0
+</h1>
+
+</div>
+
+
+
+<div class="card dashboardCard">
+
+<h2>Present Today</h2>
+
+<h1 id="presentCount">
+0
+</h1>
+
+</div>
+
+
+
+
+<div class="card dashboardCard">
+
+<h2>Absent Today</h2>
+
+<h1 id="absentCount">
+0
+</h1>
+
+</div>
+
+
+
+
+<div class="card dashboardCard">
+
+<h2>Percentage</h2>
+
+<h1 id="percentage">
+0%
+</h1>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="navigation">
+
+
+<button onclick="location.href='index.html'">
+
+Home
+
+</button>
+
+
+
+<button onclick="location.href='attendance.html'">
+
+Take Attendance
+
+</button>
+
+
+
+<button onclick="location.href='history.html'">
+
+History
+
+</button>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+<script src="dashboard.js"></script>
+
+
+</body>
+
+</html>

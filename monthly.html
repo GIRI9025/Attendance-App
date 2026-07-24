@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Monthly Report</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1 id="monthlyTitle">
+
+Monthly Attendance Report
+
+</h1>
+
+
+<div class="card">
+
+
+<label>Select Month</label>
+
+
+<input 
+type="month"
+id="monthPicker">
+
+
+
+<button id="generateReport">
+
+Generate Report
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+<th>
+Player Name
+</th>
+
+
+<th>
+Present
+</th>
+
+
+<th>
+Absent
+</th>
+
+
+<th>
+Total Days
+</th>
+
+
+<th>
+Percentage
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="monthlyTable">
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+
+<div class="navigation">
+
+
+<button onclick="location.href='index.html'">
+
+Home
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+<script src="monthly.js"></script>
+
+
+</body>
+
+</html>

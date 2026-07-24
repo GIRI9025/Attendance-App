@@ -1,81 +1,169 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance App</title>
 
-<title>Attendance</title>
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="stylesheet" href="style.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 </head>
 
-
 <body>
+<button onclick="toggleDarkMode()">
 
-
-<div class="container">
-
-
-<h2 id="title">Attendance</h2>
-
-<div class="tpoicbox">
-
-
-<input id="gameName" placeholder="Enter Game Name">
-
-<button class="add" onclick="setTitle()">
-Set Game
-</button>
-
-</div>
-
-<hr>
-
-<div class="namebox">
-
-
-<input id="name" placeholder="Enter Student Name">
-
-
-<button class="add" onclick="addStudent()">
-Add
-</button>
-</div>
-
-<br>
-
-
-<input id="search"
-placeholder="Search Name"
-onkeyup="display()">
-
-
-
-<h3 id="today"></h3>
-
-
-
-<button class="download" onclick="downloadPDF()">
-
-Download PDF
+🌙 Dark Mode
 
 </button>
+    <!-- Main Container -->
+    <div class="container">
 
+        <!-- Heading -->
+        <h1 id="attendanceTitle">
+            Attendance App
+        </h1>
 
+        <!-- Current Date -->
+        <p id="currentDate"></p>
 
-<div id="list"></div>
+        <!-- ========================= -->
+        <!-- Game Name Section -->
+        <!-- ========================= -->
 
+        <div class="card">
 
+            <h2>Game Name</h2>
 
-</div>
+            <input
+                type="text"
+                id="gameName"
+                placeholder="Enter Game Name">
 
+            <button id="saveGameBtn">
+                Save Game
+            </button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+        </div>
 
-<script src="script.js"></script>
+        <!-- ========================= -->
+        <!-- Add Player -->
+        <!-- ========================= -->
 
+        <div class="card">
+
+            <h2>Add Player</h2>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter Player Name">
+
+            <div class="buttonGroup">
+
+                <button id="addBtn">
+                    Add
+                </button>
+
+                <button id="updateBtn">
+                    Update
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- Search -->
+        <!-- ========================= -->
+
+        <div class="card">
+
+            <input
+                type="text"
+                id="searchPlayer"
+                placeholder="Search Player">
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- Player Count -->
+        <!-- ========================= -->
+
+        <div class="card countCard">
+
+            <h3>
+                Total Players :
+                <span id="playerCount">
+                    0
+                </span>
+            </h3>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- Player Table -->
+        <!-- ========================= -->
+
+        <div class="card">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>No</th>
+
+                        <th>Player Name</th>
+
+                        <th>Edit</th>
+
+                        <th>Delete</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="playerTable">
+
+                    <!-- JavaScript will create rows -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- Navigation Buttons -->
+        <!-- ========================= -->
+
+        <div class="navigation">
+
+            <button
+                onclick="location.href='attendance.html'">
+
+                Attendance
+
+            </button>
+
+            <button
+                onclick="location.href='history.html'">
+
+                Attendance History
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
 
 </body>
 

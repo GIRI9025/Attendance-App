@@ -1,286 +1,652 @@
-let students =
-JSON.parse(localStorage.getItem("attendance")) || [];
+// =====================================
+// GET HTML ELEMENTS
+// =====================================
+
+const attendanceTitle = document.getElementById("attendanceTitle");
+
+const currentDate = document.getElementById("currentDate");
+
+const gameNameInput = document.getElementById("gameName");
+const saveGameBtn = document.getElementById("saveGameBtn");
+
+const playerNameInput = document.getElementById("playerName");
+
+const addBtn = document.getElementById("addBtn");
+const updateBtn = document.getElementById("updateBtn");
+
+const searchPlayer = document.getElementById("searchPlayer");
+
+const playerTable = document.getElementById("playerTable");
+
+const playerCount = document.getElementById("playerCount");
+
+
+// =====================================
+// VARIABLES
+// =====================================
+
+// All players store aagum
+let players = [];
+
+
+// Edit panna player index
+let editIndex = -1;
 
 
 
-let date = new Date().toLocaleDateString();
+// =====================================
+// SHOW CURRENT DATE
+// =====================================
+
+function showDate(){
+
+    let today = new Date();
+
+    let date =
+    today.toLocaleDateString("en-GB");
 
 
-
-document.getElementById("today").innerHTML = "Date : " + date;
-
-
-
-let oldTitle = localStorage.getItem("gameTitle");
-
-
-if(oldTitle){
-document.getElementById("title").innerHTML = oldTitle + " Attendance";
-
-}
-
-
-function setTitle(){
-
-let name = document.getElementById("gameName").value;
-
-
-if(name==""){
-
-alert("Enter Game Name");
-return;
-
-}
-
-
-
-document.getElementById("title").innerHTML = name + " Attendance";
-
-localStorage.setItem("gameTitle",name);
-
-
-}
-
-
-
-
-
-
-function save(){
-
-localStorage.setItem("attendance",JSON.stringify(students));
+    currentDate.innerHTML = date;
 
 }
 
+showDate();
 
-function addStudent(){
 
 
-let name = document.getElementById("name").value;
+// =====================================
+// LOAD DATA FROM LOCAL STORAGE
+// =====================================
 
+function loadData(){
 
-if(name==""){
 
-alert("Enter Student Name");
-return;
+    // Load Players
 
-}
+    let savedPlayers =
+    localStorage.getItem("players");
 
-students.push({
 
-name:name,
-status:"",
-date:date,
-time:""
+    if(savedPlayers){
 
-});
+        players =
+        JSON.parse(savedPlayers);
 
-
-save();
-
-
-document.getElementById("name").value="";
-
-
-display();
-
-
-}
-
-
-
-
-
-
-
-function mark(index,status){
-
-let now = new Date();
-
-let time = now.toLocaleTimeString();
-
-
-students[index].status = status;
-
-students[index].time = time;
-
-
-save();
-
-display();
-
-}
-
-
-
-
-
-
-
-function removeStudent(index){
-
-
-students.splice(index,1);
-
-
-save();
-
-
-display();
-
-
-}
-
-
-function display(){
-
-let list = document.getElementById("list");
-
-let search =
-document.getElementById("search").value.toLowerCase();
-
-
-list.innerHTML="";
-
-
-students.forEach((s,index)=>{
-
-
-if(s.name.toLowerCase().includes(search)){
-
-
-
-list.innerHTML += `
-
-
-<div class="student">
-
-
-<div>
-
-<h3 class="student-name">${s.name}</h3>
-
-<br>
-
-
-<button class="present"
-onclick="mark(${index},'PRESENT')">
-
-Present
-
-</button>
-
-
-<button class="absent"
-onclick="mark(${index},'ABSENT')">
-
-Absent
-
-</button>
-
-
-<button class="delete"
-onclick="removeStudent(${index})">
-
-Delete
-
-</button>
-
-
-</div>
-
-
-
-<div class="statusBox">
-
-
-<b>${s.status}</b>
-
-
-<br>
-
-${s.date}
-
-
-<br>
-
-${s.time}
-
-
-</div>
-
-
-
-</div>
-
-
-`;
-
-
-
-}
-
-
-});
-
-
-}
-
-function downloadPDF(){
-
-    if(students.length == 0){
-        alert("No Attendance Data");
-        return;
     }
 
 
-    const { jsPDF } = window.jspdf;
 
-    let doc = new jsPDF();
+    // Load Game Name
+
+    let savedGame =
+    localStorage.getItem("gameName");
 
 
-    let title = localStorage.getItem("gameTitle") || "Attendance";
+    if(savedGame){
+
+        attendanceTitle.innerHTML =
+        savedGame + " Attendance";
 
 
-    doc.setFontSize(18);
+        gameNameInput.value =
+        savedGame;
 
-    doc.text(
-        title + " Attendance",
-        10,
-        20
+    }
+
+
+
+    displayPlayers();
+
+}
+
+
+loadData();
+
+
+
+
+// =====================================
+// SAVE PLAYERS
+// =====================================
+
+
+function savePlayers(){
+
+    localStorage.setItem(
+        "players",
+        JSON.stringify(players)
+    );
+
+}
+
+
+
+
+// =====================================
+// SAVE GAME NAME
+// =====================================
+
+
+saveGameBtn.addEventListener(
+"click",
+function(){
+
+
+    let game =
+    gameNameInput.value.trim();
+
+
+
+    if(game === ""){
+
+        alert("Enter Game Name");
+
+        return;
+
+    }
+
+
+
+    localStorage.setItem(
+        "gameName",
+        game
     );
 
 
-    let y = 35;
+
+    attendanceTitle.innerHTML =
+    game + " Attendance";
 
 
-    students.forEach((s,index)=>{
+
+    alert("Game Name Saved");
 
 
-        let status = s.status || "Not Marked";
+});
 
 
-        doc.setFontSize(12);
 
 
-        doc.text(
-        `${index+1}. ${s.name} - ${status} - ${s.date}`,
-        10,
-        y
-        );
+
+// =====================================
+// DISPLAY PLAYERS
+// =====================================
 
 
-        y += 10;
+function displayPlayers(){
+
+
+    playerTable.innerHTML="";
+
+
+
+    playerCount.innerHTML =
+    players.length;
+
+
+
+    players.forEach(
+    function(player,index){
+
+
+
+        playerTable.innerHTML += `
+
+        <tr>
+
+        <td>${index+1}</td>
+
+
+        <td>${player}</td>
+
+
+        <td>
+
+        <button 
+        class="editBtn"
+        onclick="editPlayer(${index})">
+
+        Edit
+
+        </button>
+
+
+        </td>
+
+
+
+        <td>
+
+
+        <button
+        class="deleteBtn"
+        onclick="deletePlayer(${index})">
+
+
+        Delete
+
+
+        </button>
+
+
+        </td>
+
+
+        </tr>
+
+
+        `;
+
 
 
     });
 
 
-    doc.save(
-        title + "_Attendance.pdf"
-    );
+
+}// =====================================
+// ADD PLAYER
+// =====================================
+
+
+addBtn.addEventListener(
+"click",
+addPlayer
+);
+
+
+
+function addPlayer(){
+
+
+    let name =
+    playerNameInput.value.trim();
+
+
+
+    // Empty Check
+
+    if(name === ""){
+
+        alert("Enter Player Name");
+
+        return;
+
+    }
+
+
+
+
+    // Duplicate Check
+
+    let exist =
+    players.some(function(player){
+
+
+        return player.toLowerCase()
+        === name.toLowerCase();
+
+
+    });
+
+
+
+    if(exist){
+
+        alert("Player Already Exists");
+
+        return;
+
+    }
+
+
+
+
+    // Add Player
+
+    players.push(name);
+
+
+
+    // Save LocalStorage
+
+    savePlayers();
+
+
+
+    // Refresh Table
+
+    displayPlayers();
+
+
+
+    // Clear Input
+
+    playerNameInput.value="";
+
 
 }
 
 
-display();
+
+
+
+
+
+// =====================================
+// EDIT PLAYER
+// =====================================
+
+
+function editPlayer(index){
+
+
+
+    playerNameInput.value =
+    players[index];
+
+
+
+    editIndex = index;
+
+
+
+    addBtn.style.display="none";
+
+
+
+    updateBtn.style.display="block";
+
+
+
+}
+
+
+
+
+
+
+
+// =====================================
+// UPDATE PLAYER
+// =====================================
+
+
+updateBtn.addEventListener(
+"click",
+updatePlayer
+);
+
+
+
+function updatePlayer(){
+
+
+
+    if(editIndex === -1){
+
+
+        alert("Select Player First");
+
+        return;
+
+
+    }
+
+
+
+
+    let newName =
+    playerNameInput.value.trim();
+
+
+
+
+
+    if(newName === ""){
+
+
+        alert("Enter Player Name");
+
+
+        return;
+
+
+    }
+
+
+
+
+
+    // Duplicate Check
+
+    let exist =
+    players.some(function(player,index){
+
+
+        return (
+
+        player.toLowerCase()
+        === newName.toLowerCase()
+
+        &&
+
+        index !== editIndex
+
+        );
+
+
+    });
+
+
+
+
+    if(exist){
+
+
+        alert("Player Already Exists");
+
+
+        return;
+
+
+    }
+
+
+
+
+
+    // Update Name
+
+    players[editIndex] =
+    newName;
+
+
+
+
+    savePlayers();
+
+
+    displayPlayers();
+
+
+
+
+    playerNameInput.value="";
+
+
+
+    editIndex=-1;
+
+
+
+    addBtn.style.display="block";
+
+    updateBtn.style.display="none";
+
+
+
+    alert("Player Updated");
+
+
+
+}
+
+
+
+
+
+
+
+// =====================================
+// DELETE PLAYER
+// =====================================
+
+
+
+function deletePlayer(index){
+
+
+
+    let confirmDelete =
+    confirm(
+    "Are you sure delete this player?"
+    );
+
+
+
+    if(confirmDelete){
+
+
+
+        players.splice(index,1);
+
+
+
+        savePlayers();
+
+
+
+        displayPlayers();
+
+
+
+    }
+
+
+
+}
+
+
+
+
+
+
+
+// =====================================
+// SEARCH PLAYER
+// =====================================
+
+
+
+searchPlayer.addEventListener(
+"keyup",
+searchPlayers
+);
+
+
+
+
+
+function searchPlayers(){
+
+
+
+    let value =
+    searchPlayer.value.toLowerCase();
+
+
+
+
+    let rows =
+    playerTable.querySelectorAll("tr");
+
+
+
+
+    rows.forEach(function(row){
+
+
+
+        let name =
+        row.children[1]
+        .innerText
+        .toLowerCase();
+
+
+
+
+
+        if(name.includes(value)){
+
+
+
+            row.style.display="";
+
+
+
+        }
+
+        else{
+
+
+            row.style.display="none";
+
+
+        }
+
+
+
+    });
+
+
+
+}
+
+// ===============================
+// DARK MODE
+// ===============================
+
+
+function toggleDarkMode(){
+
+
+    document.body
+    .classList.toggle("dark");
+
+
+
+    localStorage.setItem(
+
+    "darkMode",
+
+    document.body
+    .classList.contains("dark")
+
+    );
+
+
+}
+
+
+
+// Load Dark Mode
+
+if(
+localStorage.getItem("darkMode")
+==="true"
+){
+
+document.body
+.classList.add("dark");
+
+}
